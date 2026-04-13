@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#0f172a"/>
+  <!-- Ichthys fish body -->
+  <path
+    d="M18 50 C18 30 36 16 58 16 C78 16 88 30 88 50 C88 70 78 84 58 84 C36 84 18 70 18 50 Z"
+    fill="none"
+    stroke="#f8fafc"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <!-- Tail -->
+  <path
+    d="M76 28 L94 50 L76 72"
+    fill="none"
+    stroke="#f8fafc"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

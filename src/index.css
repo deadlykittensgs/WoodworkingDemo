@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #fff;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Smooth scroll for the whole page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus-visible outline for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #b45309;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── Hero split (ImageSlider) ── */
+.hero-split {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: clamp(480px, 65vh, 680px);
+  overflow: hidden;
+}
+.hero-left {
+  flex: 0 0 52%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #1a0e06;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(36px, 4.5vw, 64px) clamp(32px, 5vw, 72px);
+  overflow: hidden;
+}
+.hero-right {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-badge {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  background: rgba(26, 14, 6, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(180, 83, 9, 0.3);
+  border-radius: 10px;
+  padding: 12px 18px;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .hero-split  { flex-direction: column; min-height: unset; }
+  .hero-left   { flex: none; width: 100%; padding: 40px 24px 32px; }
+  .hero-right  { width: 100%; min-height: 260px; }
+  .hero-badge  {
+    bottom: 50%;
+    right: 50%;
+    transform: translate(50%, 50%);
+    white-space: nowrap;
+  }
+}
+
+/* ── About Us story section ── */
+@media (max-width: 768px) {
+  .story-text  { order: 1; }
+  .story-photo { order: 2; }
+}
+
+/* ── Quote page process steps ── */
+@media (max-width: 768px) {
+  .steps-line { display: none; }
+}
